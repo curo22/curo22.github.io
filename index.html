@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>curo22 · AI 算力防爆分流、数据审计与去 AI 味动态分镜工程定做</title>
+<meta name="description" content="提供 AI Agent 三池免费算力分流与手机远程控电脑部署、多渠道电商 SKU 破价自动审计脚本、科班导演级去 AI 味动态分镜样片定制。24至72小时快速交付。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F5F1;
+    --surface: #FFFFFF;
+    --surface-alt: #ECE9E1;
+    --ink: #151514;
+    --muted: #55534E;
+    --line: #D8D5CC;
+    --accent: #B83A24;
+    --ok: #1E6B43;
+    --text-h2: 1.75rem;
+    --text-body: 1rem;
+    --text-sm: 0.875rem;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: var(--text-body);
+    line-height: 1.65;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: rgba(246, 245, 241, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-header.scrolled {
+    border-bottom-color: var(--line);
+    background-color: rgba(255, 255, 255, 0.96);
+  }
+
+  .nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-links a:hover {
+    color: var(--ink);
+  }
+
+  .opening-stage {
+    padding: 44px 0 56px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .masthead-head {
+    max-width: 920px;
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 4.6vw, 3.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .intro-copy {
+    color: var(--muted);
+    max-width: 64ch;
+    font-size: var(--text-body);
+  }
+
+  .workbench {
+    background-color: var(--surface);
+    border: 1px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+  }
+
+  .wb-controls {
+    padding: 32px;
+    border-right: 1px solid var(--line);
+  }
+
+  .wb-output {
+    padding: 32px;
+    background-color: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: var(--text-body);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .field-group {
+    margin-bottom: 24px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--line);
+    background-color: var(--bg);
+  }
+
+  .segmented label {
+    position: relative;
+    cursor: pointer;
+    padding: 11px 12px;
+    text-align: center;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--muted);
+    border-right: 1px solid var(--line);
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .segmented label:last-child {
+    border-right: none;
+  }
+
+  .segmented input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .segmented label:has(input:checked) {
+    background-color: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .currency-switch {
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line);
+    background-color: var(--surface);
+  }
+
+  .currency-switch label {
+    cursor: pointer;
+    padding: 6px 14px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .currency-switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .currency-switch label:has(input:checked) {
+    background-color: var(--ink);
+    color: #FFFFFF;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .text-input,
+  .textarea-input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--text-body);
+    padding: 11px 14px;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .text-input:focus,
+  .textarea-input:focus {
+    outline: none;
+    border-color: var(--ink);
+    background-color: var(--surface);
+  }
+
+  .quote-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .big-quote {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .sla-note {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .deliverable-list {
+    list-style: none;
+    margin-top: 14px;
+  }
+
+  .deliverable-list li {
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(21, 21, 20, 0.08);
+    font-size: var(--text-body);
+  }
+
+  .saving-callout {
+    margin-top: 16px;
+    font-size: var(--text-sm);
+    color: var(--ok);
+    font-weight: 600;
+  }
+
+  .primary-btn {
+    display: block;
+    width: 100%;
+    border: none;
+    background-color: var(--ink);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: var(--text-body);
+    font-weight: 600;
+    padding: 14px 20px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .primary-btn:hover {
+    background-color: var(--accent);
+  }
+
+  .primary-btn:active {
+    transform: translateY(1px);
+  }
+
+  .feedback-msg {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    margin-top: 10px;
+    min-height: 22px;
+  }
+
+  .section-block {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-intro {
+    max-width: 64ch;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+
+  .proof-row {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 36px;
+    align-items: center;
+    padding: 36px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .proof-row.reverse {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .proof-media img,
+  .proof-media video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--line);
+    background-color: #141517;
+  }
+
+  .proof-points {
+    margin-top: 16px;
+    padding-left: 18px;
+    color: var(--ink);
+  }
+
+  .proof-points li {
+    margin-bottom: 8px;
+  }
+
+  .oss-strip {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 36px;
+    align-items: start;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    padding: 36px;
+  }
+
+  .cmd-box {
+    background-color: #161615;
+    color: #F4F2EC;
+    padding: 20px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+
+  .site-footer {
+    padding: 40px 0 56px;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  @media (max-width: 860px) {
+    .workbench,
+    .proof-row,
+    .proof-row.reverse,
+    .oss-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .wb-controls {
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .segmented {
+      grid-template-columns: 1fr;
+    }
+
+    .segmented label {
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .segmented label:last-child {
+      border-bottom: none;
+    }
+
+    .nav-links {
+      gap: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="topHeader">
+  <div class="nav-inner">
+    <a class="brand" href="#top">curo22 工程与影像工作台</a>
+    <nav aria-label="主导航">
+      <ul class="nav-links">
+        <li><a href="#workbench">方案测算与预约</a></li>
+        <li><a href="#proofs">实测交付样板</a></li>
+        <li><a href="#opensource">免费体检工具</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="opening-stage" id="workbench">
+    <div class="wrap">
+      <div class="masthead-head">
+        <h1>把失控的 AI 账单和手工报表变成可验收的自动流水线</h1>
+        <p class="intro-copy">专攻多智能体零成本模型池分流、手机远程控电脑桥接、多渠道电商破价审计与去 AI 塑料感商业动态分镜。全部交付物附本地可复跑源码与实测报告。</p>
+      </div>
+
+      <div class="workbench">
+        <div class="wb-controls">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+            <h2 style="margin-bottom:0">在线测算定制报价与工期</h2>
+            <div class="currency-switch" role="radiogroup" aria-label="计价币种">
+              <label><input type="radio" name="currency" value="CNY" checked>人民币 ¥</label>
+              <label><input type="radio" name="currency" value="USD">USD $</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">选择你要解决的核心问题</span>
+            <div class="segmented" role="radiogroup" aria-label="定制方案类型">
+              <label><input type="radio" name="track" value="quota" checked>Agent 止血与远程代搭</label>
+              <label><input type="radio" name="track" value="audit">电商比价与自动报表</label>
+              <label><input type="radio" name="track" value="cinema">去 AI 味动态分镜样片</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="scaleRange">业务规模或日均调用强度 <span id="scaleValueLabel">中等规模（每天约 40 次长任务 / 30 个监控 SKU）</span></label>
+            <input type="range" id="scaleRange" min="1" max="3" step="1" value="2">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="clientContact">你的回访方式（微信号、邮箱或 GitHub ID）</label>
+            <input class="text-input" id="clientContact" type="text" placeholder="例如 wx_id 或 name@example.com">
+          </div>
+
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label" for="clientBrief">一句话描述现有环境或目标平台</label>
+            <textarea class="textarea-input" id="clientBrief" rows="2" placeholder="例如 Windows 台式机想用手机随时控 Antigravity 并把杂活分流到免费池"></textarea>
+          </div>
+        </div>
+
+        <div class="wb-output">
+          <div>
+            <div class="quote-price-row">
+              <div>
+                <div class="sla-note" id="quoteTitle">额度止血与跨端远程代搭标准版</div>
+                <div class="big-quote" id="quotePrice">¥199</div>
+              </div>
+              <div class="sla-note" id="quoteSla">24 小时内远程交付</div>
+            </div>
+
+            <ul class="deliverable-list" id="quoteList">
+              <li>全盘排查高倍率模型漏血点与缓存击穿配置</li>
+              <li>接入主力旗舰裁决加零积分免费模型池分流</li>
+              <li>配置手机端跨网络固定域名唤醒与崩溃自启守护</li>
+              <li>交付本机一键自检脚本与手机可读纯文本手册</li>
+            </ul>
+
+            <p class="saving-callout" id="savingNote">预计每月可省下约 $85 至 $140 无效 Token 与周额度损耗</p>
+          </div>
+
+          <div>
+            <button type="button" class="primary-btn" id="submitOrderBtn">生成结构化需求单并提交预约</button>
+            <p class="feedback-msg" id="feedbackMsg">点击后自动复制需求摘要，并唤起 GitHub 工单或直达邮件通知作者。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="proofs">
+    <div class="wrap">
+      <h2>三类已验证的实测交付样板</h2>
+      <p class="section-intro">不卖空洞概念课。每类方案均基于本机已跑通的真实工程底座脱敏封装，验收通过后再结清尾款。</p>
+
+      <article class="proof-row">
+        <div class="proof-media">
+          <img src="assets/card_1_price_audit.png" alt="多渠道电商与连锁门店 SKU 破价自动审计系统看板" width="1600" height="1000" loading="lazy">
+        </div>
+        <div>
+          <h2>多渠道 SKU 破价巡检与红黄标级报表</h2>
+          <p class="intro-copy">针对品牌控价与门店比价痛点，自动比对天猫、京东、抖音直播间与即时零售到手价，0.8 秒导出管理层直接可用的双表 Excel 审计单。</p>
+          <ul class="proof-points">
+            <li>低于品牌红线控价自动按轻度与严重两级标红置顶</li>
+            <li>同步核算经销商代号与渠道毛利侵蚀幅度</li>
+            <li>全套 Python 源码与单元测试本地交付，无后续订阅月费</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="proof-row reverse">
+        <div>
+          <h2>科班导演级去 AI 味动态分镜与声画同步</h2>
+          <p class="intro-copy">告别满屏塑料磨皮、贴纸挡脸字幕和机械匀速推拉。用真实台词潜台词气口定剪辑轴，结合 librosa 声学瞬态检测实现帧级音画卡点。</p>
+          <ul class="proof-points">
+            <li>2.39 比 1 宽银幕低饱和电影调色与统一人物五官锚点</li>
+            <li>纸条与道具保持物理空白出图，后期叠加矢量手写透明层防乱码</li>
+            <li>100% 纯净无版权环境拟音与大提琴低音铺底，可直接投赛或商用</li>
+          </ul>
+        </div>
+        <div class="proof-media">
+          <video controls preload="metadata" poster="assets/card_2_shortfilm_ops.png" width="1280" height="720">
+            <source src="assets/deai_storyboard_demo.mp4" type="video/mp4">
+          </video>
+        </div>
+      </article>
+
+      <article class="proof-row">
+        <div class="proof-media">
+          <img src="assets/card_3_agent_deployment.png" alt="AI Agent 额度防爆分流与轻量化自动工程定制方案对比" width="1600" height="1000" loading="lazy">
+        </div>
+        <div>
+          <h2>多智能体三池分流与跨端手机控电脑</h2>
+          <p class="intro-copy">通宵跑持续模式最怕一觉醒来额度清零或账单爆表。把旗舰模型锁在架构与终审，把 75% 编码检索苦力卸载到免费模型池，躺床上用手机随时查进度。</p>
+          <ul class="proof-points">
+            <li>兼容 Antigravity、DSH、Orca、WorkBuddy 与主流 CLI 工具链</li>
+            <li>内置 WorkBuddy 网关 400 与 11128 拦截修复补丁</li>
+            <li>独立进程守护，关掉编辑器窗口也不掉线</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block" id="opensource" style="border-bottom:none">
+    <div class="wrap">
+      <div class="oss-strip">
+        <div>
+          <h2>先免费跑一次本地算力止血体检</h2>
+          <p class="intro-copy" style="margin-bottom:20px">开源工具 Agent Quota Doctor 纯本地只读运行，自动屏蔽所有密钥字段，3 秒查出后台高倍率模型漏血点并生成离线 HTML 诊断单。</p>
+          <a class="primary-btn" style="max-width:300px" href="https://github.com/curo22/agent-quota-doctor" target="_blank" rel="noopener">前往 GitHub 获取免费体检脚本</a>
+        </div>
+        <div class="cmd-box" aria-label="快速运行命令">git clone https://github.com/curo22/agent-quota-doctor.git
+cd agent-quota-doctor
+python agent_quota_doctor.py --html report.html</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <span>curo22 · 独立 AI 自动化工程与影视视觉工作台</span>
+  <span>直达邮箱 <a href="mailto:lyr20051213@gmail.com">lyr20051213@gmail.com</a> · GitHub <a href="https://github.com/curo22" target="_blank" rel="noopener">@curo22</a></span>
+</footer>
+
+<script>
+  (function () {
+    var header = document.getElementById("topHeader");
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 12) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    }, { passive: true });
+
+    var catalog = {
+      quota: {
+        title: "额度止血与跨端远程代搭方案",
+        cny: [199, 269, 399],
+        usd: [29, 39, 59],
+        sla: "24 小时内远程交付",
+        scaleText: [
+          "轻量个人（单机 Agent 防爆止血 + 免费池路由）",
+          "中等规模（双端手机控电脑 + 三池自动分流 + 崩溃守护）",
+          "重度全栈（多机隧道互通 + 共享长期记忆 + 专属插件调优）"
+        ],
+        saving: [
+          "预计每月省下约 $45 至 $80 无效算力损耗",
+          "预计每月省下约 $85 至 $140 无效 Token 与周额度损耗",
+          "预计每月省下约 $160 以上通宵长任务账单支出"
+        ],
+        items: [
+          "全盘排查高倍率模型漏血点与多图缓存击穿隐患",
+          "配置主力旗舰裁决加零积分免费模型池分流路由",
+          "打通手机端跨网络固定域名唤醒与进程脱离守护",
+          "交付本地一键自检脚本与手机直读纯文本操作手册"
+        ]
+      },
+      audit: {
+        title: "电商多渠道比价与自动审计脚本",
+        cny: [299, 399, 599],
+        usd: [45, 59, 89],
+        sla: "24 至 48 小时交付首版",
+        scaleText: [
+          "单平台巡检（20 个核心 SKU 自动比价 + Excel 标红）",
+          "多渠道标准版（天猫/京东/抖音/闪购 4 端破价与毛利审计）",
+          "定制增强版（多门店定时巡检 + 异常自动推送告警 + 历史趋势）"
+        ],
+        saving: [
+          "替代每天约 1.5 小时人工查价抄表工作量",
+          "替代每天约 3 小时人工比价制表，破价漏检率压至零",
+          "替代专职运营每周 20 小时巡检统计成本"
+        ],
+        items: [
+          "按你的控价红线定制多渠道价格清洗与破价分级逻辑",
+          "一键输出带红黄预警样式与汇总看板的 Excel 双表报告",
+          "内置完整单元测试与异常字段容错，杜绝静默算错",
+          "源码买断交付，无后续按月抽成或平台绑定费用"
+        ]
+      },
+      cinema: {
+        title: "科班导演级去 AI 味动态分镜与商业样片",
+        cny: [499, 699, 999],
+        usd: [75, 99, 145],
+        sla: "48 至 72 小时交付成片",
+        scaleText: [
+          "30 至 45 秒先导动态分镜（8-10 镜 + 声画瞬态卡点）",
+          "60 至 90 秒商业样片或参赛短片（14-18 镜 + 手写透明层合成）",
+          "120 至 180 秒双语精修母片（全套人物锚点 + 纯净配乐工程归档）"
+        ],
+        saving: [
+          "比传统外包实拍试片节省 80% 周期与场地预算",
+          "一步到位达到商业提案与高校白名单赛事投递规格",
+          "含中英双语字幕轨与全套可复用提示词锚点资产"
+        ],
+        items: [
+          "2.39 比 1 宽银幕低饱和调色，彻底去除廉价塑料磨皮感",
+          "真声气口定轴结合 librosa 声学瞬态检测实现帧级切镜",
+          "文字道具物理空白出图加后期矢量层融合，零 AI 乱码穿帮",
+          "100% 无版权隐患纯净配乐拟音，含一轮免费节奏微调"
+        ]
+      }
+    };
+
+    var scaleRange = document.getElementById("scaleRange");
+    var scaleValueLabel = document.getElementById("scaleValueLabel");
+    var quoteTitle = document.getElementById("quoteTitle");
+    var quotePrice = document.getElementById("quotePrice");
+    var quoteSla = document.getElementById("quoteSla");
+    var quoteList = document.getElementById("quoteList");
+    var savingNote = document.getElementById("savingNote");
+    var feedbackMsg = document.getElementById("feedbackMsg");
+    var submitBtn = document.getElementById("submitOrderBtn");
+
+    function getChecked(name) {
+      var el = document.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : "";
+    }
+
+    function refreshQuote() {
+      var trackKey = getChecked("track") || "quota";
+      var curr = getChecked("currency") || "CNY";
+      var idx = parseInt(scaleRange.value, 10) - 1;
+      var data = catalog[trackKey];
+
+      scaleValueLabel.textContent = "· " + data.scaleText[idx];
+      quoteTitle.textContent = data.title;
+      var amount = curr === "CNY" ? ("¥" + data.cny[idx]) : ("$" + data.usd[idx]);
+      quotePrice.textContent = amount;
+      quoteSla.textContent = data.sla;
+      savingNote.textContent = data.saving[idx];
+
+      quoteList.innerHTML = "";
+      for (var i = 0; i < data.items.length; i++) {
+        var li = document.createElement("li");
+        li.textContent = data.items[i];
+        quoteList.appendChild(li);
+      }
+    }
+
+    document.querySelectorAll('input[name="track"], input[name="currency"]').forEach(function (inp) {
+      inp.addEventListener("change", refreshQuote);
+    });
+    scaleRange.addEventListener("input", refreshQuote);
+
+    submitBtn.addEventListener("click", function () {
+      var trackKey = getChecked("track") || "quota";
+      var curr = getChecked("currency") || "CNY";
+      var idx = parseInt(scaleRange.value, 10) - 1;
+      var data = catalog[trackKey];
+      var amount = curr === "CNY" ? ("¥" + data.cny[idx]) : ("$" + data.usd[idx]);
+      var contact = (document.getElementById("clientContact").value || "未填写（请在工单或邮件中补充）").trim();
+      var brief = (document.getElementById("clientBrief").value || "按标准档位交付").trim();
+
+      var summary = [
+        "【定制预约单】" + data.title,
+        "档位规格: " + data.scaleText[idx],
+        "测算报价: " + amount + " (" + data.sla + ")",
+        "回访方式: " + contact,
+        "需求简述: " + brief
+      ].join("\n");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).catch(function () {});
+      }
+
+      var issueTitle = encodeURIComponent("[定制预约] " + data.title + " - " + amount);
+      var issueBody = encodeURIComponent(summary + "\n\n---\n提交自 curo22.github.io 在线测算工作台");
+      var ghUrl = "https://github.com/curo22/curo22.github.io/issues/new?title=" + issueTitle + "&body=" + issueBody;
+
+      feedbackMsg.textContent = "需求单已复制到剪贴板，正在打开预约提交页（也可直接粘贴发邮件至 lyr20051213@gmail.com）。";
+      window.open(ghUrl, "_blank", "noopener");
+    });
+
+    refreshQuote();
+  })();
+</script>
+</body>
+</html>
