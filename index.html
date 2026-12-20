@@ -403,11 +403,36 @@
   }
 
   @media (max-width: 860px) {
+    .wrap {
+      padding: 0 18px;
+    }
+
+    .nav-inner {
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      gap: 8px 16px;
+    }
+
+    .nav-links {
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 6.8vw, 2.35rem);
+    }
+
     .workbench,
     .proof-row,
     .proof-row.reverse,
     .oss-strip {
       grid-template-columns: 1fr;
+    }
+
+    .wb-controls,
+    .wb-output,
+    .oss-strip {
+      padding: 20px;
     }
 
     .wb-controls {
@@ -426,10 +451,6 @@
 
     .segmented label:last-child {
       border-bottom: none;
-    }
-
-    .nav-links {
-      gap: 16px;
     }
   }
 
