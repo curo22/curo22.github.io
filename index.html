@@ -31,9 +31,12 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
+    overflow-x: hidden;
+    max-width: 100vw;
     background-color: var(--bg);
     color: var(--ink);
     font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -132,6 +135,12 @@
     border: 1px solid var(--ink);
     display: grid;
     grid-template-columns: 1.25fr 1fr;
+  }
+
+  .workbench > *,
+  .proof-row > *,
+  .oss-strip > * {
+    min-width: 0;
   }
 
   .wb-controls {
@@ -435,7 +444,13 @@
       padding: 20px;
     }
 
-    .wb-controls {
+    .workbench > *,
+  .proof-row > *,
+  .oss-strip > * {
+    min-width: 0;
+  }
+
+  .wb-controls {
       border-right: none;
       border-bottom: 1px solid var(--line);
     }
