@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>习概期末刷题台 · 识记单选题与重难点材料题</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">习概期末刷题台</span>
+        <span class="brand-sub">识记 60 道单选 · 重难点 9 道材料论述</span>
+      </div>
+
+      <nav class="desktop-nav" role="tablist" aria-label="主导航">
+        <button class="nav-tab" role="tab" data-view="quiz" aria-selected="true">识记单选题</button>
+        <button class="nav-tab" role="tab" data-view="essay" aria-selected="false">重难点材料题</button>
+        <button class="nav-tab" role="tab" data-view="notes" aria-selected="false">考点速背与技巧</button>
+        <button class="nav-tab" role="tab" data-view="report" aria-selected="false">错题分析</button>
+      </nav>
+
+      <div class="topbar-stat tabular" id="topbarStat">已答 <strong>0</strong> / 60</div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- 视图 1：一、识记问题（60 道纯单项选择题） -->
+    <section id="panel-quiz" class="panel active" aria-labelledby="quiz-heading">
+      <div class="view-header">
+        <div>
+          <h1 id="quiz-heading" class="view-title">一、识记问题 · 单项选择题</h1>
+          <p class="view-meta">严格对应资料第 1–7 页全部 39 条识记考点（60 道纯单选题，无多选无判断），原题优先，点选即判对错并拆解错因。</p>
+        </div>
+        <div class="quiz-nav-group">
+          <button type="button" class="btn-secondary" id="btnMockExam">25 题单选模拟考</button>
+          <button type="button" class="btn-secondary mobile-rail-toggle" id="btnToggleRail">题卡</button>
+        </div>
+      </div>
+
+      <div id="examBanner" class="exam-banner" hidden>
+        <div>
+          <span class="exam-banner-info">识记单选模拟考（25 题 × 4 分 = 100 分）</span>
+          <span class="exam-banner-sub tabular" id="examBannerProgress">已做 0 / 25</span>
+        </div>
+        <div class="quiz-nav-group">
+          <button type="button" class="btn-primary" id="btnFinishExam">交卷评分</button>
+          <button type="button" class="btn-secondary" id="btnExitExam">退出模拟</button>
+        </div>
+      </div>
+
+      <div class="controls-row" id="quizFilterBar">
+        <div class="segmented" role="group" aria-label="刷题筛选">
+          <button type="button" class="seg-btn" data-filter="all" aria-pressed="true">全部单选 (60)</button>
+          <button type="button" class="seg-btn" data-filter="unanswered" aria-pressed="false" id="segUnansweredBtn">未做 (60)</button>
+          <button type="button" class="seg-btn" data-filter="wrong" aria-pressed="false" id="segWrongBtn">错题 (0)</button>
+        </div>
+        <select id="topicFilter" class="select-control" aria-label="按识记分段筛选">
+          <option value="all">全部识记分段（第 1–39 条）</option>
+        </select>
+      </div>
+
+      <div id="mockSummaryBox" class="sheet" hidden style="margin-bottom: 20px;"></div>
+
+      <div class="quiz-layout">
+        <article class="sheet" id="quizCard">
+          <div class="progress-track">
+            <div class="progress-fill" id="quizProgressFill"></div>
+          </div>
+
+          <div class="q-meta-line tabular" id="qMetaLine"></div>
+          <h2 class="q-stem" id="qStem"></h2>
+
+          <div class="options-list" id="qOptions"></div>
+
+          <div id="qDiagnosis" class="diagnosis-box" hidden></div>
+
+          <div class="quiz-footer">
+            <div class="quiz-nav-group">
+              <button type="button" class="btn-secondary" id="btnPrevQ">上一题</button>
+              <button type="button" class="btn-primary" id="btnNextQ">下一题</button>
+            </div>
+            <button type="button" class="link-action" id="btnRedoCurrent" hidden>重做此题</button>
+          </div>
+        </article>
+
+        <aside class="side-rail" id="quizSideRail" aria-label="题号导航">
+          <div class="rail-title">
+            <span>识记题号导航</span>
+            <span class="rail-sub tabular" id="railRatio">0 / 60</span>
+          </div>
+          <div class="q-grid tabular" id="qGrid"></div>
+          <div class="rail-legend">
+            <span>绿框表示答对，红框表示答错。</span>
+            <span>电脑端支持数字键 1 到 4 直接作答，左右方向键切题。</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 视图 2：二、重难点 + 补充 + 三、论述题（材料分析与压轴论述实战） -->
+    <section id="panel-essay" class="panel" aria-labelledby="essay-heading">
+      <div class="view-header">
+        <div>
+          <h1 id="essay-heading" class="view-title">二、重难点与三、论述 · 材料题实战</h1>
+          <p class="view-meta">100% 覆盖第 7–17 页全部 20 组重难点、3 条补充与 2 大压轴论述，支持手机一指挑错或输入作答智能判分。</p>
+        </div>
+        <div class="segmented" role="group" aria-label="材料题作答模式">
+          <button type="button" class="seg-btn" id="modeWriteGrade" aria-pressed="true">作答智能判分</button>
+          <button type="button" class="seg-btn" id="modeSelfCheck" aria-pressed="false">手机免打字自评</button>
+        </div>
+      </div>
+
+      <div class="essay-layout">
+        <div class="essay-list" id="essayList" role="listbox" aria-label="材料论述题列表"></div>
+
+        <article class="sheet" id="essayWorkspace">
+          <div class="q-meta-line tabular" id="essayMeta"></div>
+          <h2 class="essay-question" id="essayTitle"></h2>
+          <blockquote class="material-quote" id="essayMaterial"></blockquote>
+          <p class="essay-question" id="essayQuestion"></p>
+          <p class="essay-tip" id="essayTip"></p>
+
+          <!-- 模式 A（默认）：输入/语音作答智能判分 -->
+          <div id="essayWriteArea">
+            <textarea id="essayInput" class="essay-textarea" placeholder="把你的材料题答案写在这里（手机端可直接点输入法语音转文字），点击下方按钮后系统会自动比对采分点，逐条分析你答对了哪些、答漏了哪些并估分……"></textarea>
+            <div class="quiz-nav-group">
+              <button type="button" class="btn-primary" id="btnGradeEssay">提交判分与错漏分析</button>
+              <button type="button" class="btn-secondary" id="btnClearEssay">清空重写</button>
+            </div>
+            <div id="essayWriteDiagnosis" class="diagnosis-box" hidden></div>
+          </div>
+
+          <!-- 模式 B：手机免打字，先心里默答再逐条核对采分点自评 -->
+          <div id="essaySelfArea" hidden>
+            <p class="view-meta" style="margin-bottom: 12px;">先在心里默想本题怎么答，然后点击下面每一条采分点核对“答出来了”或“漏掉了”，系统立即汇总得分与薄弱漏点。</p>
+            <div id="essaySelfList"></div>
+            <div id="essaySelfDiagnosis" class="diagnosis-box" hidden></div>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <button type="button" class="link-action" id="btnToggleModel">展开考场满分示范答案</button>
+            <div id="essayModelBox" class="model-answer-box" hidden></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 视图 3：17 页资料挖空速背、答题技巧与资料勘误 -->
+    <section id="panel-notes" class="panel" aria-labelledby="notes-heading">
+      <div class="view-header">
+        <div>
+          <h1 id="notes-heading" class="view-title">考点挖空速背、答题技巧与资料勘误</h1>
+          <p class="view-meta">点击黑色挖空自测记忆，同时避开原资料里的 5 处打字笔误。</p>
+        </div>
+        <div class="quiz-nav-group">
+          <button type="button" class="btn-primary" id="btnMaskAll">开启全遮盖自测</button>
+          <button type="button" class="btn-secondary" id="btnRevealAll">全部展开</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <input type="search" id="noteSearch" class="search-input" style="min-width: 240px; flex: 1;" placeholder="搜索知识点关键词，如：两个结合、五中全会、四个相统一……">
+        <span class="topbar-stat tabular" id="noteMasteryStat">已标掌握 <strong>0</strong> / 42</span>
+      </div>
+
+      <div class="notes-section">
+        <h2 class="notes-section-title">原复习资料 5 处打字笔误避坑表（考场千万别抄错）</h2>
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>页码</th>
+                <th>资料原字（笔误）</th>
+                <th>考场正确写法</th>
+                <th>完整标准句</th>
+              </tr>
+            </thead>
+            <tbody id="errataBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </section>
+
+    <!-- 视图 4：错题诊所与掌握度分析 -->
+    <section id="panel-report" class="panel" aria-labelledby="report-heading">
+      <div class="view-header">
+        <div>
+          <h1 id="report-heading" class="view-title">答题分析与错题诊所</h1>
+          <p class="view-meta">进度自动保存在本机浏览器中，在外面用手机随时续刷。</p>
+        </div>
+        <div class="quiz-nav-group">
+          <button type="button" class="btn-primary" id="btnPracticeWrongs">立即重刷全部错题</button>
+          <button type="button" class="btn-secondary" id="btnResetAll">清空所有记录</button>
+        </div>
+      </div>
+
+      <div class="stats-strip tabular" id="reportStatsStrip"></div>
+
+      <div class="topic-bars">
+        <h2 class="notes-section-title" style="margin-bottom: 6px;">识记分段掌握度诊断</h2>
+        <p class="view-meta" style="margin-bottom: 12px;">按正确率从低到高排序，先攻克最弱板块。</p>
+        <div id="topicBarsContainer"></div>
+      </div>
+
+      <div class="notes-section">
+        <h2 class="notes-section-title" id="wrongListTitle">我的识记错题本</h2>
+        <div class="wrong-list" id="wrongListContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 移动端底部拇指导航栏 -->
+  <nav class="mobile-nav" role="tablist" aria-label="移动端主导航">
+    <button class="mobile-nav-btn" role="tab" data-view="quiz" aria-selected="true">
+      <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>识记单选</span>
+    </button>
+    <button class="mobile-nav-btn" role="tab" data-view="essay" aria-selected="false">
+      <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg>
+      <span>材料论述</span>
+    </button>
+    <button class="mobile-nav-btn" role="tab" data-view="notes" aria-selected="false">
+      <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>速背技巧</span>
+    </button>
+    <button class="mobile-nav-btn" role="tab" data-view="report" aria-selected="false">
+      <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+      <span>错题分析</span>
+    </button>
+  </nav>
+
+  <script src="./data-objective.js"></script>
+  <script src="./data-subjective.js"></script>
+  <script src="./data-notes.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
